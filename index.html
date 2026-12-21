@@ -222,6 +222,8 @@ $('f').addEventListener('submit', ev => {
     }
   }
 
+  $('vT').textContent = vt; $('vX').textContent = vx;
+
   if (showSum) {
     $('rBig').innerHTML = `До <b>${tys(X)}</b> гранту`;
     const already = (grp !== '3' && w === 0) ? ` На 2 групі ти вже платиш ${fmt(G2)}.` : ` Ти платитимеш ≈ ${fmt(M)} на місяць.`;
