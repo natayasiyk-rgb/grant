@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор гранту</title>
+<meta name="claude:search" content="Калькулятор гранту «Власна справа 2.0» на 2027 рік. Людина відповідає на шість питань і одразу бачить, яку суму гранту може отримати і скільки податків на місяць треба платити, щоб її закрити. Зелена мобільна сторінка з картками питань і результатом.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1f1a);--ink:light-dark(#1F2A26,#e6f0ed);--g:#1C4036;--m:light-dark(#DDECE9,#173129);--p:#B9E0D8;--mute:light-dark(#4b5a55,#a9bdb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:28px 18px 26px}
+header .w{max-width:620px;margin:auto}
+header h1{font-size:clamp(28px,7vw,40px);text-transform:uppercase;letter-spacing:.01em}
+header h1 span{background:var(--p);color:var(--g);padding:0 6px;border-radius:6px}
+header p{margin:12px 0 0;font-size:17px;opacity:.92}
+.tag{font-size:14px;opacity:.8;margin-top:14px}
+</style>
+<header><div class="w">
+  <h1>Скільки тобі можуть дати на бізнес у&nbsp;<span>2027</span></h1>
+  <p>І скільки це коштуватиме щомісяця податками. 6 питань, 2 хвилини, результат одразу.</p>
+  <div class="tag">Грант «Власна справа 2.0» · @borisiuk_law</div>
+</div></header>
+
+<style>
+main{max-width:620px;margin:auto;padding:18px 16px 40px}
+fieldset{border:0;margin:0 0 14px;padding:16px;background:var(--m);border-radius:18px}
+legend{float:left;width:100%;font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+legend small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.n{display:inline-block;background:var(--g);color:#fff;border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px}
+label.o{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;margin:6px 0;background:var(--bg);border-radius:12px;cursor:pointer;border:2px solid transparent}
+label.o:has(input:checked){border-color:var(--g)}
+label.o input{width:20px;height:20px;accent-color:#1C4036;flex:none}
+.hide{display:none}
+input[type=text]{width:100%;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--p);background:var(--bg);color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:#1C4036;flex:none}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;width:100%;cursor:pointer}
+.go{background:var(--g);color:#fff;font-size:18px}
+.err{color:#b3261e;font-size:15px;margin:8px 0 0;min-height:1em}
+:focus-visible{outline:3px solid #2f7d68;outline-offset:2px}
+</style>
+<main>
+<form id="f" novalidate>
+
+<fieldset><legend><span class="n">1</span>У тебе вже є ФОП?</legend>
+  <label class="o"><input type="radio" name="fop" id="fop0" value="no">Ні, тільки планую</label>
+  <label class="o"><input type="radio" name="fop" id="fop1" value="yes">Так, ФОП уже працює</label>
+</fieldset>
+
+<fieldset><legend><span class="n">2</span>Яка в тебе група?<small>Або яку плануєш</small></legend>
+  <label class="o"><input type="radio" name="grp" id="grp2" value="2">2 група</label>
+  <label class="o"><input type="radio" name="grp" id="grp3" value="3">3 група</label>
+  <label class="o"><input type="radio" name="grp" id="grp0" value="0">Ще не знаю</label>
+</fieldset>
+
+<fieldset id="incBox" class="hide"><legend><span class="n">2а</span>Скільки приблизно заробляєш на місяць?<small>Або плануєш заробляти. На 3 групі податок залежить від доходу</small></legend>
+  <label class="o"><input type="radio" name="inc" id="inc1" value="15000">до 20 тис. грн</label>
+  <label class="o"><input type="radio" name="inc" id="inc2" value="35000">20–50 тис. грн</label>
+  <label class="o"><input type="radio" name="inc" id="inc3" value="75000">50–100 тис. грн</label>
+  <label class="o"><input type="radio" name="inc" id="inc4" value="130000">понад 100 тис. грн</label>
+</fieldset>
+
+<fieldset><legend><span class="n">3</span>Скількох працівників готовий оформити?<small>Податки за працівників теж закривають грант</small></legend>
+  <label class="o"><input type="radio" name="wrk" id="wrk0" value="0">Поки нікого</label>
+  <label class="o"><input type="radio" name="wrk" id="wrk1" value="1">Одного</label>
+  <label class="o"><input type="radio" name="wrk" id="wrk2" value="2">Двох</label>
+  <label class="o"><input type="radio" name="wrk" id="wrk3" value="3">Трьох і більше</label>
+</fieldset>
+
+<fieldset><legend><span class="n">4</span>Що з цього про тебе?<small>Можна кілька. Кожен пункт додає до суми гранту</small></legend>
+  <label class="o"><input type="checkbox" name="b" id="bAge" value="5">Мені від 18 до 25 років</label>
+  <label class="o"><input type="checkbox" name="b" id="bVpo" value="20">Я ВПО і мав(-ла) бізнес понад 6 місяців до переїзду, або мій бізнес релокований</label>
+  <label class="o"><input type="checkbox" name="b" id="bVet" value="20">Ветеранський бізнес</label>
+  <label class="o"><input type="checkbox" name="b" id="bFront" value="30">Бізнес на прифронтовій території</label>
+  <label class="o"><input type="checkbox" name="b" id="bPrio" value="50">Моя сфера: виробництво, переробка й агро, IT, креативні індустрії, догляд, дошкільна чи позашкільна освіта, спорт, будівництво, транспорт і логістика, енергетика, ресторани на локальній продукції</label>
+  <label class="o"><input type="checkbox" name="b" id="bNone" value="0">Нічого з цього</label>
+</fieldset>
+
+<fieldset><legend><span class="n">5</span>Чи є прострочені кредити або податкові борги?</legend>
+  <label class="o"><input type="radio" name="debt" id="debt0" value="no">Ні</label>
+  <label class="o"><input type="radio" name="debt" id="debt1" value="yes">Так</label>
+</fieldset>
+
+<fieldset><legend><span class="n">6</span>Куди тобі написати?<small>Telegram-нік або телефон. Щоб я могла надіслати розрахунок і відповісти на питання</small></legend>
+  <input type="text" id="contact" autocomplete="tel" placeholder="@нік або +380…">
+  <label class="consent"><input type="checkbox" id="agree">Погоджуюсь на обробку персональних даних.</label>
+</fieldset>
+
+<button class="go" type="submit">Показати мою суму</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<style>
+#res{display:none;scroll-margin-top:10px}
+.card{background:var(--g);color:#fff;border-radius:20px;padding:22px 18px}
+.big{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05}
+.big b{background:var(--p);color:var(--g);border-radius:8px;padding:0 6px}
+.lead{font-size:19px;margin:12px 0 0}
+.verdict{margin-top:16px;background:#fff;color:#1F2A26;border-radius:14px;padding:14px}
+.verdict h2{font-size:20px;color:#1C4036;margin-bottom:6px}
+.rows{margin:16px 0 0;padding:16px;background:var(--m);border-radius:18px}
+.rows h3{margin:0 0 10px;font-size:17px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.row:first-of-type{border-top:0}
+.row b{white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.next{margin-top:18px;padding:18px;border:2px solid var(--g);border-radius:18px}
+.next h2{font-size:22px;color:var(--g);margin-bottom:8px}
+:root[data-theme=dark] .next h2{color:var(--p)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .next h2{color:var(--p)}}
+.price{background:var(--p);color:#1C4036;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:16px}
+.tg{display:flex;align-items:center;justify-content:center;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;min-height:54px;font-size:18px;margin-top:12px}
+.me{font-size:15px;color:var(--mute);margin-top:14px}
+.again{background:transparent;color:var(--ink);text-decoration:underline;font-weight:400;min-height:44px;margin-top:6px}
+</style>
+<section id="res" aria-live="polite">
+  <div class="card">
+    <div class="big" id="rBig"></div>
+    <p class="lead" id="rLead"></p>
+    <div class="verdict"><h2 id="vT"></h2><div id="vX"></div></div>
+  </div>
+  <div class="rows" id="rows"></div>
+  <p class="note" id="rNote"></p>
+  <div class="next" id="next">
+    <h2>Наступний крок — перевірити, чи зійдеться бізнес-план на цю суму</h2>
+    <p>Це безкоштовна діагностика. Прийом заявок відкривається 8 січня, підготовка займає 1–2 тижні.</p>
+    <a class="tg" id="tg" href="https://t.me/Natali_borysiyk">Написати в Telegram</a>
+    <p class="note" id="copied">Твій розрахунок скопіюється — просто встав його в чат.</p>
+    <p class="me">Я юристка для бізнесу і грантрайтерка. Свого часу сама отримала грант на свою справу.</p>
+  </div>
+  <button class="again" type="button" id="again">Порахувати ще раз</button>
+</section>
+</main>
+
+<script>
+{
+/* ===== Налаштування Google-форми «Калькулятор гранту» =====
+   Вставте адресу formResponse і номери полів entry.XXXX.
+   Поки action порожній, відповіді не надсилаються, а калькулятор працює. */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSc_GvQgk3A7Pn5M7pKr7tQQ0Dz0-4HoPvC1YZQUd6lDo2_hWQ/formResponse",
+  e: {contact:"entry.1639443851", fop:"entry.1985737697", group:"entry.1799762764", income:"entry.200763160", workers:"entry.598185045",
+      bonus:"entry.1424095024", debts:"entry.1746760598", sum:"entry.24150487", tax:"entry.1159969959", verdict:"entry.392605934"}
+};
+
+/* ===== Цифри 2027 (мінімальна зарплата 9 546 грн, Держбюджет-2027) ===== */
+const ESV = 2100.12;                       // мінімальний ЄСВ, 22% МЗП
+const G2 = 1909.20 + 954.60 + ESV;         // 2 група: ЄП 20% + ВЗ 10% + ЄСВ = 4 963,92
+const EMP = 9546 * (0.22 + 0.18 + 0.05);   // працівник на мінімалці: ЄСВ + ПДФО + ВЗ = 4 295,70
+const P = {start:{min:100000, base:300000, max:500000}, scale:{min:500000, base:1500000, max:2500000}};
+
+const $ = id => document.getElementById(id);
+const val = n => (document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const fmt = x => Math.round(x).toLocaleString('uk-UA').replace(/,/g,' ') + ' грн';
+const tys = x => x >= 1e6 ? (x/1e6).toLocaleString('uk-UA',{maximumFractionDigits:2}) + ' млн грн' : Math.round(x/1000).toLocaleString('uk-UA') + ' тис. грн';
+
+document.querySelectorAll('input[name=grp]').forEach(r => r.addEventListener('change', () => {
+  $('incBox').classList.toggle('hide', val('grp') !== '3');
+}));
+$('bNone').addEventListener('change', e => { if (e.target.checked) document.querySelectorAll('input[name=b]').forEach(c => { if (c.id !== 'bNone') c.checked = false; }); });
+document.querySelectorAll('input[name=b]').forEach(c => { if (c.id !== 'bNone') c.addEventListener('change', () => { if (c.checked) $('bNone').checked = false; }); });
+
+let msg = '';
+
+$('f').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const fop = val('fop'), grp = val('grp'), inc = val('inc'), wrk = val('wrk'), debt = val('debt');
+  const contact = $('contact').value.trim();
+  const bonuses = [...document.querySelectorAll('input[name=b]:checked')];
+  let miss = [];
+  if (!fop) miss.push('1'); if (!grp) miss.push('2'); if (grp === '3' && !inc) miss.push('2а');
+  if (!wrk) miss.push('3'); if (!bonuses.length) miss.push('4'); if (!debt) miss.push('5');
+  if (!contact) miss.push('6');
+  if (miss.length) { $('err').textContent = 'Відповідай, будь ласка, на питання: ' + miss.join(', '); return; }
+  if (!$('agree').checked) { $('err').textContent = 'Постав галочку згоди, щоб побачити результат.'; return; }
+  $('err').textContent = '';
+
+  const scale = fop === 'yes', prog = scale ? P.scale : P.start;
+  const w = +wrk;
+  let pct = bonuses.reduce((s, c) => s + (+c.value), 0) + (w >= 2 ? 20 : 0);
+  const X = Math.min(prog.base * (1 + pct/100), prog.max);
+  const own = grp === '3' ? ESV + 0.06 * (+inc) : G2;
+  const M = own + w * EMP;
+  const cover = M * 60;
+  let vt, vx, verdict, showSum = true;
+
+  if (debt === 'yes') {
+    showSum = false; verdict = 'Борги';
+    vt = 'Спершу закрий борги';
+    vx = 'З простроченими кредитами чи податковими боргами заявку відхилять. Закрий їх — і повертайся до розрахунку, я підкажу, з чого почати.';
+  } else if (scale && w === 0) {
+    verdict = 'Масштабування без найму';
+    vt = 'Без працівника масштабування не дадуть';
+    vx = 'На масштабування треба оформити щонайменше одного працівника. Якщо готовий(-а) — порахуй ще раз з одним працівником. Якщо ні — розберемо на діагностиці, що тобі підходить.';
+  } else if (cover >= X) {
+    verdict = 'Потягнеш';
+    vt = 'Потягнеш';
+    vx = `Твоїх податків вистачає, щоб закрити всю суму за 5 років: ти платитимеш ≈ ${fmt(M)} на місяць, а треба ≈ ${fmt(X/60)}.`;
+  } else if (cover >= 0.9 * X) {
+    verdict = 'Майже потягнеш';
+    vt = 'Майже потягнеш';
+    vx = `За 5 років твої податки закривають ≈ ${tys(cover)} з ${tys(X)}. Різницю можна доплатити податками понад мінімум або взяти трохи меншу суму — вирішимо разом.`;
+  } else {
+    const R = Math.floor(cover / 10000) * 10000;
+    if (R >= prog.min) {
+      verdict = 'Бери меншу суму';
+      vt = `Бери меншу суму — ≈ ${tys(R)}`;
+      vx = `За програмою можна до ${tys(X)}, але податками ти закриваєш ≈ ${tys(cover)} за 5 років. Брати більше — значить доплачувати з кишені.`;
+    } else {
+      verdict = 'Замало податків';
+      vt = 'Поки податків замало для цього напряму';
+      vx = `Мінімальна сума тут — ${tys(prog.min)}, а податками за 5 років ти закриваєш ≈ ${tys(cover)}. Більше працівників або більший дохід це змінюють — порахуємо на діагностиці.`;
+    }
+  }
+
+  if (showSum) {
+    $('rBig').innerHTML = `До <b>${tys(X)}</b> гранту`;
+    const already = (grp !== '3' && w === 0) ? ` На 2 групі ти вже платиш ${fmt(G2)}.` : ` Ти платитимеш ≈ ${fmt(M)} на місяць.`;
+    $('rLead').textContent = `Це ≈ ${fmt(X/60)} податків щомісяця 5 років.` + already;
+    $('rows').innerHTML = '<h3>Скільки податків на місяць, щоб закрити ' + tys(X) + '</h3>' +
+      [[2,24],[3,36],[5,60]].map(([y,m]) => `<div class="row"><span>за ${y} ${y===5?'років':'роки'}</span><b>${fmt(X/m)}</b></div>`).join('');
+    $('rows').style.display = '';
+  } else {
+    $('rBig').textContent = 'Поки без суми';
+    $('rLead').textContent = '';
+    $('rows').style.display = 'none';
+  }
+  $('next').style.display = debt === 'yes' ? 'none' : '';
+  let note = 'Розрахунок орієнтовний, точну суму підтверджую особисто. ' + (scale ? 'Масштабування: база 0,5–1,5 млн, з бонусами до 2,5 млн.' : 'Старт: база 100–300 тис., з бонусами до 500 тис.');
+  if (pct) note += ` Твої бонуси: +${pct}%.`;
+  if (grp === '0') note += ' Групу не обрано — рахувала як для 2 групи.';
+  if (grp !== '3') note += ' Якщо в твоїй громаді ставка єдиного податку нижча за максимальну, податки будуть трохи менші.';
+  $('rNote').textContent = note;
+
+  msg = `Вітаю! Пройшла калькулятор гранту.\n` +
+    `ФОП: ${scale ? 'є' : 'немає'}; група: ${grp === '0' ? 'ще не знаю' : grp}; працівників: ${w}; бонуси: +${pct}%.\n` +
+    (showSum ? `Сума: до ${tys(X)}; податки ≈ ${fmt(X/60)} на місяць на 5 років.\n` : '') +
+    `Висновок: ${vt}.\nХочу на безкоштовну діагностику.`;
+  $('tg').href = 'https://t.me/Natali_borysiyk?text=' + encodeURIComponent(msg);
+
+  send({contact, fop: scale ? 'є' : 'немає', group: grp === '0' ? 'не знаю' : grp, income: inc || '', workers: String(w),
+        bonus: '+' + pct + '%', debts: debt === 'yes' ? 'так' : 'ні', sum: showSum ? Math.round(X) : '', tax: showSum ? Math.round(X/60) : '', verdict});
+
+  $('f').style.display = 'none';
+  $('res').style.display = 'block';
+  $('res').scrollIntoView({behavior: 'smooth'});
+});
+
+function send(d) {
+  if (!FORM.action) return;
+  try {
+    const b = new URLSearchParams();
+    for (const k in FORM.e) if (FORM.e[k]) b.append(FORM.e[k], d[k] ?? '');
+    fetch(FORM.action, {method: 'POST', mode: 'no-cors', body: b}).catch(() => {});
+  } catch (e) {}
+}
+
+$('tg').addEventListener('click', () => {
+  try { navigator.clipboard.writeText(msg).then(() => { $('copied').textContent = 'Розрахунок скопійовано — встав його в чат.'; }).catch(() => {}); } catch (e) {}
+});
+
+$('again').addEventListener('click', () => {
+  $('res').style.display = 'none'; $('f').style.display = '';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+}
+</script>
+</body>
+</html>
