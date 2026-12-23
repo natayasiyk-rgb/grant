@@ -171,6 +171,12 @@ document.querySelectorAll('input[name=b]').forEach(c => { if (c.id !== 'bNone') 
 
 let msg = '';
 
+/* Нік в Instagram із посилання бота (?ig=…), щоб заявка потрапила в ту саму картку CRM.
+   З адреси одразу прибираємо: якщо людина поділиться посиланням, чужий нік не піде далі. */
+const ig = (new URLSearchParams(location.search).get('ig') || '').replace(/^@/, '');
+const from = /^[A-Za-z0-9._]{3,30}$/.test(ig) ? ` (@${ig})` : '';
+if (ig) history.replaceState(null, '', location.pathname);
+
 $('f').addEventListener('submit', ev => {
   ev.preventDefault();
   const fop = val('fop'), grp = val('grp'), inc = val('inc'), wrk = val('wrk'), debt = val('debt');
@@ -249,7 +255,7 @@ $('f').addEventListener('submit', ev => {
     `Висновок: ${vt}.\nХочу на безкоштовну діагностику.`;
   $('tg').href = 'https://t.me/Natali_borysiyk?text=' + encodeURIComponent(msg);
 
-  send({contact, fop: scale ? 'є' : 'немає', group: grp === '0' ? 'не знаю' : grp, income: inc || '', workers: String(w),
+  send({contact: contact.toLowerCase().includes('@' + ig.toLowerCase()) ? contact : contact + from, fop: scale ? 'є' : 'немає', group: grp === '0' ? 'не знаю' : grp, income: inc || '', workers: String(w),
         bonus: '+' + pct + '%', debts: debt === 'yes' ? 'так' : 'ні', sum: showSum ? Math.round(X) : '', tax: showSum ? Math.round(X/60) : '', verdict});
 
   $('f').style.display = 'none';
