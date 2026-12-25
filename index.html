@@ -40,7 +40,7 @@ label.o{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12p
 label.o:has(input:checked){border-color:var(--g)}
 label.o input{width:20px;height:20px;accent-color:#1C4036;flex:none}
 .hide{display:none}
-input[type=text]{width:100%;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--p);background:var(--bg);color:var(--ink)}
+input[type=text],select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--p);background:var(--bg);color:var(--ink)}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px}
 .consent input{width:20px;height:20px;margin-top:2px;accent-color:#1C4036;flex:none}
 button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;width:100%;cursor:pointer}
@@ -90,8 +90,10 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;
   <label class="o"><input type="radio" name="debt" id="debt1" value="yes">Так</label>
 </fieldset>
 
-<fieldset><legend>Звідки ти про мене дізнався(-лась)?<small>Необов'язково. Якщо з допису, напиши кількома словами, про що він був</small></legend>
-  <input type="text" id="post" maxlength="200" aria-label="Звідки ти про мене дізнався(-лась)?">
+<fieldset><legend>Звідки ти про мене дізнався(-лась)?<small>Необов'язково</small></legend>
+  <select id="heard" aria-label="Звідки ти про мене дізнався(-лась)?"><option value="">Обери зі списку</option><option>Threads</option><option>Instagram</option><option>TikTok</option><option>Порадили знайомі</option><option>Інше</option></select>
+  <label for="post" style="display:block;margin:14px 0 6px">З якого саме допису? Опиши своїми словами</label>
+  <input type="text" id="post" maxlength="200">
 </fieldset>
 
 <fieldset><legend><span class="n">6</span>Куди тобі написати?<small>Telegram-нік або телефон. Щоб я могла надіслати розрахунок і відповісти на питання</small></legend>
@@ -153,7 +155,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;
 const FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSc_GvQgk3A7Pn5M7pKr7tQQ0Dz0-4HoPvC1YZQUd6lDo2_hWQ/formResponse",
   e: {contact:"entry.1639443851", fop:"entry.1985737697", group:"entry.1799762764", income:"entry.200763160", workers:"entry.598185045",
-      bonus:"entry.1424095024", debts:"entry.1746760598", sum:"entry.24150487", tax:"entry.1159969959", verdict:"entry.392605934", post:"entry.59183405"}
+      bonus:"entry.1424095024", debts:"entry.1746760598", sum:"entry.24150487", tax:"entry.1159969959", verdict:"entry.392605934", post:"entry.59183405",heard:"entry.1637502263"}
 };
 
 /* ===== Цифри 2027 (мінімальна зарплата 9 546 грн, Держбюджет-2027) ===== */
@@ -260,7 +262,7 @@ $('f').addEventListener('submit', ev => {
   $('tg').href = 'https://t.me/Natali_borysiyk?text=' + encodeURIComponent(msg);
 
   send({contact: contact.toLowerCase().includes('@' + ig.toLowerCase()) ? contact : contact + from, fop: scale ? 'є' : 'немає', group: grp === '0' ? 'не знаю' : grp, income: inc || '', workers: String(w),
-        bonus: '+' + pct + '%', debts: debt === 'yes' ? 'так' : 'ні', sum: showSum ? Math.round(X) : '', tax: showSum ? Math.round(X/60) : '', verdict, post: $('post').value.trim()});
+        bonus: '+' + pct + '%', debts: debt === 'yes' ? 'так' : 'ні', sum: showSum ? Math.round(X) : '', tax: showSum ? Math.round(X/60) : '', verdict, post: $('post').value.trim(), heard: $('heard').value});
 
   $('f').style.display = 'none';
   $('res').style.display = 'block';
